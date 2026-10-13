@@ -31,13 +31,12 @@ reader-facing blog experience.
 -   ASP.NET Core MVC
 -   Entity Framework Core
 -   ASP.NET Core Identity
--   SQL Server *(update this if your project uses another database
-    provider)*
+-   SQL Server 
 -   Razor Views
 -   Bootstrap 5
 -   JavaScript
 -   Cloudinary
--   Froala Editor *(if retained in your current implementation)*
+-   Froala Editor
 
 ## Project Structure
 
