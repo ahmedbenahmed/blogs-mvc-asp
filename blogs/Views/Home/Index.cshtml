@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+@model blogs.Models.ViewModel.HomeViewModel
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left: Content -->
+            <div class="col-12 col-lg-6">
+                <h1 class="display-4 fw-bold">
+                    Bloggie - Your Ultimate Blogging Platform
+                </h1>
+
+                <p class="lead text-muted">
+                    Discover insightful coding tutorials, practical programming tips, and the latest trends in software development. Bloggie helps developers learn, build, and improve their skills through clear and useful technical articles.
+                </p>
+            </div>
+
+            <!-- Right: Image -->
+            <div class="col-12 col-lg-6 text-center mt-4 mt-lg-0">
+                <img src="https://images.pexels.com/photos/1181449/pexels-photo-1181449.jpeg"
+                     class="img-fluid rounded"
+                     alt="Hero Image">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<<div>
+    @if(Model.Tags != null && Model.Tags.Any())
+    {
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="mb-4">Popular Tags</h2>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <span class="badge bg-secondary">@tag.Name</span>
+                    }
+                </div>
+            </div>
+        </section>
+    }
+</div>
+
+@if (Model.BlogPosts != null && Model.BlogPosts.Any())
+{
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="mb-4">Latest Blog Posts</h2>
+            <div class="row">
+                @foreach (var post in Model.BlogPosts)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="@post.FeaturedImageUrl" class="card-img-top" alt="@post.Heading">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">@post.Heading</h5>
+
+<div>
+             @foreach (var blogPostTag in post.Tags)
+                        {
+                            <span class="badge bg-secondary">@blogPostTag.Name</span>
+                        }
+</div>
+                         
+                                <p class="card-text text-truncate">@post.ShortDescription</p>
+                                <a asp-action="Index" asp-controller="BlogPost" asp-route-urlHandle="@post.UrlHandle" class="btn btn-secondary mt-auto">Read More</a>
+                                
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

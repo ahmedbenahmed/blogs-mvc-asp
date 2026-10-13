@@ -1,0 +1,108 @@
+﻿@model List<blogs.Models.Domain.Tag>
+@{
+}
+
+<div class="container bg-light">
+    <h1>List Tags</h1>
+</div>
+
+<form method ="get" 
+      asp-action="List"
+      asp-controller="AdminTags">   
+<div class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text"
+               class="form-control"
+               name="searchInput"
+asp-search-input="searchInput" value="@ViewBag.SearchQuery"
+               placeholder="Search by name..." />
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit"
+                class="btn btn-primary w-100"
+                id="searchButton">
+            Search
+        </button>
+    </div>
+</div>
+</form>
+
+@if(Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>
+    Name
+    <a asp-action="List"
+       asp-route-searchInput="@ViewBag.SearchQuery"
+       asp-route-sortField="Name"
+       asp-route-sortOrder="@ViewBag.NameSortParam"
+       class="text-decoration-none ms-2">
+        @if (ViewBag.SortField == "Name" &&
+             ViewBag.SortOrder == "asc")
+        {
+            <i class="bi bi-arrow-up"></i>
+        }
+        else if (ViewBag.SortField == "Name" &&
+                 ViewBag.SortOrder == "desc")
+        {
+            <i class="bi bi-arrow-down"></i>
+        }
+        else
+        {
+            <i class="bi bi-arrow-down-up"></i>
+        }
+    </a>
+</th>
+
+<th>
+    Display Name
+    <a asp-action="List"
+       asp-route-searchInput="@ViewBag.SearchQuery"
+       asp-route-sortField="DisplayName"
+       asp-route-sortOrder="@ViewBag.DisplayNameSortParam"
+       class="text-decoration-none ms-2">
+        @if (ViewBag.SortField == "DisplayName" &&
+             ViewBag.SortOrder == "asc")
+        {
+            <i class="bi bi-arrow-up"></i>
+        }
+        else if (ViewBag.SortField == "DisplayName" &&
+                 ViewBag.SortOrder == "desc")
+        {
+            <i class="bi bi-arrow-down"></i>
+        }
+        else
+        {
+            <i class="bi bi-arrow-down-up"></i>
+        }
+    </a>
+</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tag in Model)
+            {
+                <tr>
+                    <td>@tag.Id</td>
+                    <td>@tag.Name</td>
+                    <td>@tag.DisplayName</td>
+                    <td> 
+                        <a asp-action="Edit" asp-route-id="@tag.Id" class="btn btn-secondary">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@tag.Id" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this tag?')">Delete</button>
+                        </form>
+                     </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No tags found.</p>
+}

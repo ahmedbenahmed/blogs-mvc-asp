@@ -1,0 +1,32 @@
+﻿@model blogs.Models.ViewModel.EditTagRequest
+<div class="container bg-light">
+    <h1>Edit Tag</h1>
+</div>
+@if (Model != null)
+{
+    <form method="post">
+        <div class="mb-3">
+            <label for="tagID" class="form-label">Tag ID</label>
+            <input type="text" class="form-control " id="tagID" asp-for="Id" disabled>
+
+            <label for="tagName" class="form-label">Tag Name</label>
+            <input type="text" class="form-control" id="tagName" asp-for="Name">
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="displayName" class="form-label">Display Name</label>
+            <input type="text" class="form-control" id="displayName" asp-for="DisplayName">
+            <span asp-validation-for="DisplayName"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Edit</button>
+    </form>
+}
+)
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
